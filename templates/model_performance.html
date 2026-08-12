@@ -1,0 +1,91 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-10">
+        <h2 class="text-center mb-4">Model Performance</h2>
+        
+        {% if metrics %}
+        <div class="row">
+            <!-- Linear Regression Metrics -->
+            <div class="col-md-6 mb-4">
+                <div class="card shadow-sm h-100">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0">Linear Regression (Score Prediction)</h5>
+                    </div>
+                    <div class="card-body">
+                        <p class="text-muted small">Predicts the student's expected final score (continuous value).</p>
+                        
+                        <table class="table table-bordered mt-3">
+                            <tbody>
+                                <tr>
+                                    <th>Mean Absolute Error (MAE)</th>
+                                    <td>{{ metrics.regression.mae }}</td>
+                                </tr>
+                                <tr>
+                                    <th>Mean Squared Error (MSE)</th>
+                                    <td>{{ metrics.regression.mse }}</td>
+                                </tr>
+                                <tr>
+                                    <th>Root Mean Squared Error (RMSE)</th>
+                                    <td>{{ metrics.regression.rmse }}</td>
+                                </tr>
+                                <tr>
+                                    <th>R² Score</th>
+                                    <td>{{ metrics.regression.r2 }}</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        
+                        <div class="alert alert-info small mt-3">
+                            An R² score closer to 1.0 indicates a better fit. A lower MAE/RMSE means predictions are closer to the actual scores.
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Logistic Regression Metrics -->
+            <div class="col-md-6 mb-4">
+                <div class="card shadow-sm h-100">
+                    <div class="card-header bg-success text-white">
+                        <h5 class="mb-0">Logistic Regression (Pass/Fail)</h5>
+                    </div>
+                    <div class="card-body">
+                        <p class="text-muted small">Predicts whether the student is likely to pass or fail (categorical value).</p>
+                        
+                        <table class="table table-bordered mt-3">
+                            <tbody>
+                                <tr>
+                                    <th>Accuracy</th>
+                                    <td>{{ metrics.classification.accuracy }}%</td>
+                                </tr>
+                                <tr>
+                                    <th>Precision</th>
+                                    <td>{{ metrics.classification.precision }}%</td>
+                                </tr>
+                                <tr>
+                                    <th>Recall</th>
+                                    <td>{{ metrics.classification.recall }}%</td>
+                                </tr>
+                                <tr>
+                                    <th>F1 Score</th>
+                                    <td>{{ metrics.classification.f1 }}%</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        
+                        <div class="alert alert-success small mt-3">
+                            High accuracy and F1 scores indicate the model is good at distinguishing between passing and failing students.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% else %}
+        <div class="alert alert-warning text-center">
+            Model metrics not found. Please run the training script first.
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

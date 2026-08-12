@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow-sm">
+            <div class="card-header bg-white">
+                <h4 class="mb-0">Enter Student Data</h4>
+            </div>
+            <div class="card-body">
+                <form method="POST" action="{{ url_for('predict') }}">
+                    
+                    <h5 class="text-primary mb-3">Academic Information</h5>
+                    
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label for="study_hours" class="form-label">Study Hours per Day</label>
+                            <input type="number" step="0.1" class="form-control" id="study_hours" name="study_hours" required placeholder="e.g. 6.5">
+                        </div>
+                        <div class="col-md-6">
+                            <label for="attendance" class="form-label">Attendance Percentage</label>
+                            <input type="number" step="0.1" max="100" class="form-control" id="attendance" name="attendance" required placeholder="e.g. 85">
+                        </div>
+                    </div>
+                    
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <label for="previous_marks" class="form-label">Previous Exam Marks (0-100)</label>
+                            <input type="number" step="0.1" max="100" class="form-control" id="previous_marks" name="previous_marks" required placeholder="e.g. 72">
+                        </div>
+                        <div class="col-md-6">
+                            <label for="assignment_score" class="form-label">Assignment Score (0-100)</label>
+                            <input type="number" step="0.1" max="100" class="form-control" id="assignment_score" name="assignment_score" required placeholder="e.g. 80">
+                        </div>
+                    </div>
+
+                    <h5 class="text-primary mb-3">Lifestyle Information</h5>
+                    
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <label for="sleep_hours" class="form-label">Sleep Hours per Day</label>
+                            <input type="number" step="0.1" class="form-control" id="sleep_hours" name="sleep_hours" required placeholder="e.g. 7">
+                        </div>
+                        <div class="col-md-6">
+                            <label for="extracurricular_hours" class="form-label">Extracurricular Activity Hours</label>
+                            <input type="number" step="0.1" class="form-control" id="extracurricular_hours" name="extracurricular_hours" required placeholder="e.g. 2">
+                        </div>
+                    </div>
+
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-primary btn-lg">Predict Performance</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

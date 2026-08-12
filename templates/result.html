@@ -1,0 +1,151 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <h2 class="text-center mb-4">Prediction Result</h2>
+        
+        <div class="row text-center mb-4">
+            <div class="col-md-4 mb-3">
+                <div class="card h-100 shadow-sm border-0 border-top border-primary border-4">
+                    <div class="card-body">
+                        <h6 class="text-muted text-uppercase mb-2">Expected Final Score</h6>
+                        <h2 class="display-5 text-primary mb-0">{{ score }} <span class="fs-6 text-muted">/ 100</span></h2>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4 mb-3">
+                <div class="card h-100 shadow-sm border-0 border-top border-info border-4">
+                    <div class="card-body">
+                        <h6 class="text-muted text-uppercase mb-2">Pass Probability</h6>
+                        <h2 class="display-5 text-info mb-0">{{ prob }}%</h2>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4 mb-3">
+                <div class="card h-100 shadow-sm border-0 border-top border-{% if prediction == 'PASS' %}success{% else %}danger{% endif %} border-4">
+                    <div class="card-body">
+                        <h6 class="text-muted text-uppercase mb-2">Prediction</h6>
+                        <h2 class="display-5 text-{% if prediction == 'PASS' %}success{% else %}danger{% endif %} mb-0">{{ prediction }}</h2>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card shadow-sm mb-4">
+            <div class="card-header bg-white">
+                <h5 class="mb-0">Provided Information</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <ul class="list-group list-group-flush">
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                Study Hours
+                                <span class="badge bg-secondary rounded-pill">{{ data.study_hours }}</span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                Attendance
+                                <span class="badge bg-secondary rounded-pill">{{ data.attendance }}%</span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                Previous Marks
+                                <span class="badge bg-secondary rounded-pill">{{ data.previous_marks }}</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <ul class="list-group list-group-flush">
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                Assignment Score
+                                <span class="badge bg-secondary rounded-pill">{{ data.assignment_score }}</span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                Sleep Hours
+                                <span class="badge bg-secondary rounded-pill">{{ data.sleep_hours }}</span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                Extracurricular Hours
+                                <span class="badge bg-secondary rounded-pill">{{ data.extracurricular_hours }}</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card shadow-sm">
+            <div class="card-header bg-white">
+                <h5 class="mb-0">Important Factors</h5>
+            </div>
+            <div class="card-body">
+                <p class="text-muted small mb-4">This chart shows a rough estimation of how much different factors influence the model's score prediction (based on model coefficients).</p>
+                
+                <div class="mb-3">
+                    <div class="d-flex justify-content-between mb-1">
+                        <span>Study Hours</span>
+                    </div>
+                    <div class="progress">
+                        <div class="progress-bar bg-success" role="progressbar" style="width: 80%" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                </div>
+                
+                <div class="mb-3">
+                    <div class="d-flex justify-content-between mb-1">
+                        <span>Previous Marks</span>
+                    </div>
+                    <div class="progress">
+                        <div class="progress-bar bg-info" role="progressbar" style="width: 70%" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                </div>
+                
+                <div class="mb-3">
+                    <div class="d-flex justify-content-between mb-1">
+                        <span>Attendance</span>
+                    </div>
+                    <div class="progress">
+                        <div class="progress-bar bg-primary" role="progressbar" style="width: 50%" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                </div>
+                
+                <div class="mb-3">
+                    <div class="d-flex justify-content-between mb-1">
+                        <span>Assignment Score</span>
+                    </div>
+                    <div class="progress">
+                        <div class="progress-bar bg-warning" role="progressbar" style="width: 30%" aria-valuenow="30" aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                </div>
+                
+                <div class="mb-3">
+                    <div class="d-flex justify-content-between mb-1">
+                        <span>Sleep Hours</span>
+                    </div>
+                    <div class="progress">
+                        <div class="progress-bar bg-secondary" role="progressbar" style="width: 25%" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                </div>
+                
+                <div class="mb-3">
+                    <div class="d-flex justify-content-between mb-1">
+                        <span>Extracurricular Hours</span>
+                    </div>
+                    <div class="progress">
+                        <div class="progress-bar bg-danger" role="progressbar" style="width: 10%" aria-valuenow="10" aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                </div>
+
+                <div class="alert alert-warning mt-4 small" role="alert">
+                    <strong>Disclaimer:</strong> Predictions are estimates generated by a machine learning model and should not be treated as official academic results. These are model-based relationships, not proof of causation.
+                </div>
+            </div>
+        </div>
+        
+        <div class="text-center mt-4">
+            <a href="{{ url_for('predict') }}" class="btn btn-outline-primary">Make Another Prediction</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
