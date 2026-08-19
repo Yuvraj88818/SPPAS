@@ -1,5 +1,7 @@
 # Student Performance Prediction & Analysis System
 
+**Live Demo:** [https://sppas-student-predictor.onrender.com/](https://sppas-student-predictor.onrender.com/)
+
 ## Overview
 The Student Performance Prediction & Analysis System is a machine learning-based web application designed to predict a student's academic outcomes based on their study habits and lifestyle factors. By inputting academic data (like study hours, attendance, previous marks, assignment scores) and lifestyle data (sleep hours, extracurricular activities), the system uses trained models to forecast the expected final score and the probability of passing the exams.
 
